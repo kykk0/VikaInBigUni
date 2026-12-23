@@ -1,0 +1,8 @@
+image bg university_exterior = "images/backgrounds/01_university_exterior.png"
+image bg university_corridor = "images/backgrounds/02_university_corridor.png"
+image bg classroom = "images/backgrounds/03_classroom.png"
+image bg cafeteria = "images/backgrounds/04_cafeteria.png"
+image bg library = "images/backgrounds/05_library.png"
+image bg dormitory = "images/backgrounds/06_dormitory.png"
+image bg old_wing = "images/backgrounds/07_old_wing_corridor.png"
+image bg old_classroom = "images/backgrounds/08_old_classroom.png"

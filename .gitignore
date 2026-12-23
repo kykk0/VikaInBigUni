@@ -1,0 +1,17 @@
+# Ren'Py compiled & runtime files
+*.rpyc
+*.rpymc
+*.bak
+game/cache/
+game/saves/
+log.txt
+traceback.txt
+errors.txt
+lint-output.txt
+test-output.txt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
