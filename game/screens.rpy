@@ -1,4 +1,4 @@
-# Пользовательский интерфейс: диалоги, меню, настройки звука, сохранения и история
+# Пользовательский интерфейс: диалоги, меню, Галерея, Отношения, настройки звука, сохранения и история
 
 screen say(who, what):
     window at window_fade_in:
@@ -6,7 +6,6 @@ screen say(who, what):
         xalign 0.5 yalign 1.0 xfill True ysize 355
         background "#0d1521e8"
         padding (0, 0)
-        # Верхняя тонкая акцентная линия
         add Solid("#60a5fa55") xsize 1920 ysize 3 ypos 0
         vbox:
             xpos 0.06 ypos 34 xmaximum 0.88 spacing 18
@@ -41,14 +40,15 @@ screen quick_menu():
     zorder 10
     if quick_menu:
         hbox:
-            xalign 0.98 yalign 0.985 spacing 22
-            textbutton "Назад" action Rollback() text_size 26 text_color "#cbd5e1" text_hover_color "#ffffff"
-            textbutton "История" action ShowMenu("history") text_size 26 text_color "#cbd5e1" text_hover_color "#ffffff"
-            textbutton "Пропуск" action Skip() alternate Skip(fast=True, confirm=True) text_size 26 text_color "#cbd5e1" text_hover_color "#ffffff"
-            textbutton "Авто" action Preference("auto-forward", "toggle") text_size 26 text_color "#cbd5e1" text_hover_color "#ffffff"
-            textbutton "Сохранить" action ShowMenu("save") text_size 26 text_color "#cbd5e1" text_hover_color "#ffffff"
-            textbutton "Загрузить" action ShowMenu("load") text_size 26 text_color "#cbd5e1" text_hover_color "#ffffff"
-            textbutton "Настройки" action ShowMenu("preferences") text_size 26 text_color "#cbd5e1" text_hover_color "#ffffff"
+            xalign 0.98 yalign 0.985 spacing 20
+            textbutton "Назад" action Rollback() text_size 25 text_color "#cbd5e1" text_hover_color "#ffffff"
+            textbutton "История" action ShowMenu("history") text_size 25 text_color "#cbd5e1" text_hover_color "#ffffff"
+            textbutton "Отношения" action ShowMenu("relationships") text_size 25 text_color "#cbd5e1" text_hover_color "#ffffff"
+            textbutton "Пропуск" action Skip() alternate Skip(fast=True, confirm=True) text_size 25 text_color "#cbd5e1" text_hover_color "#ffffff"
+            textbutton "Авто" action Preference("auto-forward", "toggle") text_size 25 text_color "#cbd5e1" text_hover_color "#ffffff"
+            textbutton "Сохранить" action ShowMenu("save") text_size 25 text_color "#cbd5e1" text_hover_color "#ffffff"
+            textbutton "Загрузить" action ShowMenu("load") text_size 25 text_color "#cbd5e1" text_hover_color "#ffffff"
+            textbutton "Настройки" action ShowMenu("preferences") text_size 25 text_color "#cbd5e1" text_hover_color "#ffffff"
 
 init python:
     config.overlay_screens.append("quick_menu")
@@ -58,7 +58,6 @@ default quick_menu = True
 
 screen main_menu():
     tag menu
-    # Анимированный фон Бауманки + осенние листья + мягкое затемнение
     add "images/backgrounds/01_university_exterior.png" at bg_ken_burns
     add Solid("#0c14209c")
     add "images/ui/leaf_gold.png" at leaf_drift(0.14, -0.08, 0.22, 11.0, 0.0, 0.72)
@@ -75,8 +74,8 @@ screen main_menu():
             text "Демоверсия [config.version] · до призыва" size 32 color "#cbd5e1" xalign 0.5
             null height 14
             textbutton "Начать" action Start() xalign 0.5 xminimum 440 background "#1e3a5f" hover_background "#2d5991" padding (28, 16) text_size 34 text_xalign 0.5
-            textbutton "Мини-игры" action ShowMenu("minigames_hub") xalign 0.5 xminimum 440 background "#192b45" hover_background "#2a4770" padding (28, 16) text_size 34 text_xalign 0.5
             textbutton "Загрузить" action ShowMenu("load") xalign 0.5 xminimum 440 background "#192b45" hover_background "#2a4770" padding (28, 16) text_size 34 text_xalign 0.5
+            textbutton "Галерея" action ShowMenu("gallery") xalign 0.5 xminimum 440 background "#192b45" hover_background "#2a4770" padding (28, 16) text_size 34 text_xalign 0.5
             textbutton "Настройки" action ShowMenu("preferences") xalign 0.5 xminimum 440 background "#192b45" hover_background "#2a4770" padding (28, 16) text_size 34 text_xalign 0.5
             textbutton "Выход" action Quit(confirm=not main_menu) xalign 0.5 xminimum 440 background "#232a36" hover_background "#4a2c38" padding (28, 16) text_size 34 text_xalign 0.5
 
@@ -85,9 +84,10 @@ screen navigation():
         xalign 0.025 yalign 0.07 spacing 18
         textbutton "Вернуться" action Return() text_size 32
         textbutton "История" action ShowMenu("history") text_size 32
+        textbutton "Отношения" action ShowMenu("relationships") sensitive not main_menu text_size 32
+        textbutton "Галерея" action ShowMenu("gallery") text_size 32
         textbutton "Сохранить" action ShowMenu("save") sensitive not main_menu text_size 32
         textbutton "Загрузить" action ShowMenu("load") text_size 32
-        textbutton "Мини-игры" action ShowMenu("minigames_hub") sensitive main_menu text_size 32
         textbutton "Настройки" action ShowMenu("preferences") text_size 32
         if not main_menu:
             textbutton "Главное меню" action MainMenu() text_size 32

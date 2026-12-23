@@ -1,5 +1,5 @@
 # Основной сценарий демоверсии «Вика в большом университете» (до призыва)
-# Включает расстановку персонажей на сцене, анимации, музыку/SFX и 3 мини-игры
+# Сюжет и концовка сохранены; интегрированы гардероб, симпатия, галерея, массовка и 5 мини-игр
 
 default yuji_trust = False
 default childhood_bond = False
@@ -19,13 +19,14 @@ label start:
     jump arrival
 
 # =============================================================================
-# СЦЕНА 1: ПРИБЫТИЕ В УНИВЕРСИТЕТ (+ мини-игра «Навигатор по Бауманке»)
+# СЦЕНА 1: ПРИБЫТИЕ В УНИВЕРСИТЕТ (+ гардероб + мини-игра 1 «Навигатор»)
 # =============================================================================
 label arrival:
     $ ambient_mode = "autumn"
     $ location_name = "Кампус · утро"
     play music bgm_campus_morning fadeout 0.6 fadein 0.8
     scene bg university_exterior with fade_scene
+    call choose_vika_outfit
     show vika neutral at enter_center
     "Осень 2033 года. Впервые я стояла перед университетом как его студентка."
     "Люди входили в корпус с таким видом, будто точно знали, куда идут. Мне пока оставалось надеяться на указатели."
@@ -83,7 +84,7 @@ label arrival:
     jump yuji_scene
 
 # =============================================================================
-# СЦЕНА 2: ЗНАКОМСТВО С ЮДЗИ
+# СЦЕНА 2: ЗНАКОМСТВО С ЮДЗИ (+ мини-игра 2 «Лабораторная с Юдзи»)
 # =============================================================================
 label yuji_scene:
     $ ambient_mode = "sunlight"
@@ -106,6 +107,7 @@ label yuji_scene:
     menu:
         "Поблагодарить Юдзи лично":
             $ yuji_trust = True
+            $ add_affinity("yuji", 1)
             show vika smile at pos_left, anim_nod
             v "Спасибо. Ты Юдзи, да? Я Вика."
             show yudzi smile at pos_right
@@ -129,7 +131,7 @@ label yuji_scene:
     "На практическом занятии нам досталась общая задача. Я несколько раз перечитала условие, пытаясь понять, с чего начать."
     show yudzi neutral at pos_mid_right
     y "Если сначала проверить исходные данные, дальше будет проще."
-    play sound sfx_paper
+    call minigame_yuji_lab
     show vika neutral at pos_mid_left
     "Юдзи объяснил свой ход коротко, но понятно. Я проверила следующую часть, и вместе мы довели работу до результата."
     show vika smile at pos_mid_left, anim_nod
@@ -141,7 +143,7 @@ label yuji_scene:
     jump darya_scene
 
 # =============================================================================
-# СЦЕНА 3: СТОЛОВАЯ И ВЫЗОВ ДАРЬИ (+ мини-игра «Битва памяти»)
+# СЦЕНА 3: СТОЛОВАЯ И ВЫЗОВ ДАРЬИ (+ мини-игра 3 «Битва памяти»)
 # =============================================================================
 label darya_scene:
     $ ambient_mode = "none"
@@ -160,6 +162,7 @@ label darya_scene:
     menu:
         "Принять вызов":
             $ darya_rivalry = True
+            $ add_affinity("darya", 1)
             show vika determined at pos_far_left, anim_hop
             v "Хорошо. Но если ошибусь, ты тоже отвечаешь."
             call minigame_darya_memory
@@ -218,6 +221,8 @@ label friend_scene:
     menu:
         "Провести свободный час с другом":
             $ childhood_bond = True
+            $ add_affinity("friend", 1)
+            play music bgm_romance fadeout 0.8 fadein 0.8
             show vika smile at pos_mid_left
             show friend smile at pos_mid_right
             "Мы прошлись по двору и поговорили об учёбе. Было приятно увидеть знакомого человека среди стольких новых лиц."
@@ -236,7 +241,7 @@ label friend_scene:
     jump campus_week
 
 # =============================================================================
-# СЦЕНА 5: УЧЕБНАЯ НЕДЕЛЯ — АУДИТОРИЯ, СТОЛОВАЯ, БИБЛИОТЕКА
+# СЦЕНА 5: УЧЕБНАЯ НЕДЕЛЯ (+ мини-игра 4 «Поиск книг в библиотеке»)
 # =============================================================================
 label campus_week:
     $ ambient_mode = "sunlight"
@@ -310,13 +315,14 @@ label campus_week:
         f "Привет! Как дела у твоей группы?"
         show vika neutral at pos_left
         v "Потихоньку знакомимся. А я пытаюсь найти материалы."
-    play sound sfx_page_turn
+    call minigame_library_search
     show friend neutral at pos_mid_right
     "Пока мы искали нужную полку, он пересказал ещё одну версию истории о студсовете. Затем вспомнил байку о прогульщике, которого называли Unknown."
 
     menu:
         "Расспросить о легендах":
             $ campus_curiosity = True
+            $ add_mystery(1)
             show vika surprised at pos_left
             v "Откуда вообще берутся эти истории?"
             show friend neutral at pos_mid_right
@@ -333,11 +339,12 @@ label campus_week:
     jump strange_room
 
 # =============================================================================
-# СЦЕНА 6: СТАРОЕ КРЫЛО (+ мини-игра «Сбой времени»)
+# СЦЕНА 6: СТАРОЕ КРЫЛО (+ мини-игра 5 «Сбой времени»)
 # =============================================================================
 label strange_room:
     $ ambient_mode = "mystery"
     $ location_name = "Старое крыло · вечер"
+    $ unlock_cg("cg_old_wing_clock")
     play music bgm_mystery_wing fadeout 1.0 fadein 1.2
     play sound sfx_footsteps
     scene bg old_wing with fade_scene
@@ -355,6 +362,7 @@ label strange_room:
     menu:
         "Осмотреть стену возле часов":
             $ found_club_emblem = True
+            $ add_mystery(1)
             call minigame_clock_anomaly
             show vika worried at pos_left
             if minigame_clock_won:
@@ -394,7 +402,7 @@ label strange_room:
     jump threshold
 
 # =============================================================================
-# СЦЕНА 7: ПОРОГ ПЕРЕД ПРИЗЫВОМ
+# СЦЕНА 7: ПОРОГ ПЕРЕД ПРИЗЫВОМ (концовка пролога не изменена)
 # =============================================================================
 label threshold:
     $ ambient_mode = "mystery"
@@ -419,6 +427,7 @@ label threshold:
     show bg old_classroom at shake_camera
     "За дверью пустой аудитории раздался глухой звук. Я остановилась, положив руку на ручку."
 
+    $ unlock_ending("end_prolog")
     $ ambient_mode = "none"
     hide screen location_label
     stop music fadeout 1.4

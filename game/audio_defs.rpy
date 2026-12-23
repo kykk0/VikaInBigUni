@@ -1,8 +1,10 @@
-# Определения музыки и звуковых эффектов
+# Определения музыки (6 треков по ТЗ) и звуковых эффектов (12 SFX)
 
 define audio.bgm_campus_morning = "audio/music/bgm_campus_morning.wav"
 define audio.bgm_daily_life = "audio/music/bgm_daily_life.wav"
+define audio.bgm_romance = "audio/music/bgm_romance.wav"
 define audio.bgm_mystery_wing = "audio/music/bgm_mystery_wing.wav"
+define audio.bgm_battle = "audio/music/bgm_battle.wav"
 define audio.bgm_minigame = "audio/music/bgm_minigame.wav"
 
 define audio.ui_hover = "audio/sfx/ui_hover.wav"

@@ -1,11 +1,13 @@
-# Три тематические мини-игры + хаб мини-игр для главного меню
+# Пять тематических мини-игр, встроенных прямо в сцены новеллы
 
 default minigame_map_won = False
+default minigame_lab_won = False
 default minigame_memory_won = False
+default minigame_library_won = False
 default minigame_clock_won = False
 
 # =============================================================================
-# МИНИ-ИГРА 1: «НАВИГАТОР ПО БАУМАНКЕ» (Поиск аудитории 314-Ю)
+# МИНИ-ИГРА 1: «НАВИГАТОР ПО БАУМАНКЕ» (Сцена 1 — поиск аудитории 314-Ю)
 # =============================================================================
 
 init python:
@@ -96,7 +98,6 @@ screen minigame_map_screen(st):
             spacing 24
             xfill True
 
-            # Заголовок
             hbox:
                 xfill True
                 vbox:
@@ -113,7 +114,6 @@ screen minigame_map_screen(st):
                         padding (24, 12)
                         text_size 26
 
-            # Прогресс-цепочка маршрута
             hbox:
                 spacing 16
                 xalign 0.5
@@ -185,7 +185,7 @@ screen minigame_map_screen(st):
                                 padding (42, 16)
                                 text_size 32
 
-label minigame_campus_map(from_menu=False):
+label minigame_campus_map:
     $ renpy.sound.play("audio/sfx/sfx_paper.wav")
     play music bgm_minigame fadeout 0.4 fadein 0.4
     label .loop:
@@ -195,15 +195,191 @@ label minigame_campus_map(from_menu=False):
             jump .loop
         if _return == "won":
             $ minigame_map_won = True
-    if from_menu:
-        play music bgm_campus_morning fadeout 0.4 fadein 0.4
-        return
     play music bgm_daily_life fadeout 0.4 fadein 0.4
     return
 
 
 # =============================================================================
-# МИНИ-ИГРА 2: «БИТВА ПАМЯТИ С ДАРЬЕЙ» (Мемори на имена одногруппников)
+# МИНИ-ИГРА 2: «ЛАБОРАТОРНАЯ С ЮДЗИ: НАЙДИ ОШИБКУ» (Сцена 2 — практикум)
+# =============================================================================
+
+init python:
+    LAB_TASKS = [
+        {
+            "title": "Блок 1 · Проверка исходных данных",
+            "prompt": "Найдите строку с ошибочной единицей измерения в условии задачи:",
+            "lines": [
+                ("1. Начальная скорость v0 = 12 м/с", False, "Скорость в м/с — здесь всё корректно."),
+                ("2. Ускорение свободного падения g = 9.8 м/с²", False, "Стандартное значение g, ошибки нет."),
+                ("3. Время полёта t = 4.5 килограмма", True, "Верно! Время в килограммах — явная опечатка в исходных данных."),
+                ("4. Высота платформы h = 2.0 м", False, "Высота в метрах указана правильно."),
+            ],
+        },
+        {
+            "title": "Блок 2 · Проверка алгоритма расчёта",
+            "prompt": "Юдзи записал цикл суммы чисел от 1 до N. Найдите строку с багом:",
+            "lines": [
+                ("1. total = 0", False, "Инициализация аккумулятора нулём — верно."),
+                ("2. for i in range(1, N + 1):", False, "Диапазон от 1 до N включительно — всё правильно."),
+                ("3. total = i (вместо total += i)", True, "Точно! Значение перезаписывается вместо накопления суммы."),
+                ("4. return total", False, "Возврат результата в конце функции корректен."),
+            ],
+        },
+        {
+            "title": "Блок 3 · Итоговая сверка ответа",
+            "prompt": "В финальном отчёте перепутан знак в одном из равенств. Укажите ошибочное:",
+            "lines": [
+                ("1. 2^5 = 32", False, "Два в пятой степени действительно 32."),
+                ("2. (a + b)^2 = a^2 + 2ab + b^2", False, "Формула квадрата суммы записана верно."),
+                ("3. 15 * 4 - 10 = 50", False, "60 минус 10 равно 50 — всё чисто."),
+                ("4. 100 / (5 * 2) = 40", True, "Отлично! 100 / 10 = 10, а не 40 — ошибка в конце найдена!"),
+            ],
+        },
+    ]
+
+    class YujiLabState:
+        def __init__(self):
+            self.step = 0
+            self.mistakes = 0
+            self.max_mistakes = 3
+            self.feedback = "Кликните на строку с ошибкой в расчётах."
+            self.feedback_color = "#cbd5e1"
+            self.done = False
+            self.won = False
+
+        def pick(self, idx):
+            if self.done:
+                return
+            _, is_bug, msg = LAB_TASKS[self.step]["lines"][idx]
+            if is_bug:
+                renpy.sound.play("audio/sfx/sfx_success.wav")
+                self.feedback = msg
+                self.feedback_color = "#86efac"
+                self.step += 1
+                if self.step >= len(LAB_TASKS):
+                    self.done = True
+                    self.won = True
+            else:
+                renpy.sound.play("audio/sfx/sfx_fail.wav")
+                self.mistakes += 1
+                self.feedback = msg
+                self.feedback_color = "#fca5a5"
+                if self.mistakes >= self.max_mistakes:
+                    self.done = True
+                    self.won = False
+            renpy.restart_interaction()
+
+screen minigame_lab_screen(st):
+    modal True
+    zorder 50
+
+    add Solid("#090f18cc")
+
+    frame:
+        xalign 0.5 yalign 0.5
+        xsize 1480 ysize 860
+        background "#101a29f5"
+        padding (48, 38)
+
+        vbox:
+            spacing 22
+            xfill True
+
+            hbox:
+                xfill True
+                vbox:
+                    spacing 6
+                    text "МИНИ-ИГРА · ПРАКТИКУМ С ЮДЗИ" size 26 color "#a9c7eb"
+                    text "Найдите ошибку в расчётах" size 46 color "#ffffff"
+                hbox:
+                    xalign 1.0 yalign 0.5 spacing 24
+                    $ tries_left = st.max_mistakes - st.mistakes
+                    text "Этап: [min(st.step + 1, 3)] / 3  ·  Запас ошибок: [tries_left]" size 28 color "#cbd5e1" yalign 0.5
+                    textbutton "Пропустить":
+                        action Return("skipped")
+                        background "#29384d"
+                        hover_background "#415673"
+                        padding (24, 12)
+                        text_size 26
+
+            if not st.done:
+                $ task = LAB_TASKS[st.step]
+                frame:
+                    background "#18263a"
+                    padding (28, 20)
+                    xfill True
+                    vbox:
+                        spacing 8
+                        text task["title"] size 32 color "#fde68a"
+                        text task["prompt"] size 28 color "#e2e8f0"
+
+                vbox:
+                    spacing 14
+                    xfill True
+                    for idx, line in enumerate(task["lines"]):
+                        textbutton line[0]:
+                            action Function(st.pick, idx)
+                            xfill True
+                            background "#162436"
+                            hover_background "#2c496e"
+                            padding (28, 18)
+                            text_size 29
+                            text_color "#f8fafc"
+
+                frame:
+                    background "#0b121d"
+                    padding (24, 16)
+                    xfill True
+                    text st.feedback size 27 color st.feedback_color
+            else:
+                null height 28
+                frame:
+                    background ("#143829" if st.won else "#283347")
+                    padding (40, 36)
+                    xfill True
+                    vbox:
+                        spacing 18
+                        xalign 0.5
+                        if st.won:
+                            text "Все три ошибки найдены!" size 48 color "#86efac" xalign 0.5
+                            text "Юдзи одобрительно кивнул: работа готова к сдаче без единой помарки." size 30 color "#ecfdf5" xalign 0.5
+                        else:
+                            text "Задача проверена вместе с Юдзи" size 44 color "#fde68a" xalign 0.5
+                            text "Юдзи помог доискать последнюю ошибку — работа всё равно зачтена." size 29 color "#f1f5f9" xalign 0.5
+                        null height 10
+                        hbox:
+                            xalign 0.5 spacing 28
+                            if not st.won:
+                                textbutton "Попробовать ещё раз":
+                                    action Return("retry")
+                                    background "#334155"
+                                    hover_background "#475569"
+                                    padding (30, 16)
+                                    text_size 28
+                            textbutton "Продолжить":
+                                action Return("won" if st.won else "lost")
+                                background "#2563eb"
+                                hover_background "#3b82f6"
+                                padding (42, 16)
+                                text_size 30
+
+label minigame_yuji_lab:
+    $ renpy.sound.play("audio/sfx/sfx_paper.wav")
+    play music bgm_minigame fadeout 0.4 fadein 0.4
+    label .loop:
+        $ _lab_state = YujiLabState()
+        call screen minigame_lab_screen(_lab_state)
+        if _return == "retry":
+            jump .loop
+        if _return == "won":
+            $ minigame_lab_won = True
+            $ add_affinity("yuji", 1)
+    play music bgm_daily_life fadeout 0.4 fadein 0.4
+    return
+
+
+# =============================================================================
+# МИНИ-ИГРА 3: «БИТВА ПАМЯТИ С ДАРЬЕЙ» (Сцена 3 — мемори в столовой)
 # =============================================================================
 
 init python:
@@ -372,7 +548,7 @@ screen minigame_memory_screen(st):
                                 padding (42, 16)
                                 text_size 30
 
-label minigame_darya_memory(from_menu=False):
+label minigame_darya_memory:
     play music bgm_minigame fadeout 0.4 fadein 0.4
     label .loop:
         $ _mem_state = MemoryGameState()
@@ -381,15 +557,168 @@ label minigame_darya_memory(from_menu=False):
             jump .loop
         if _return == "won":
             $ minigame_memory_won = True
-    if from_menu:
-        play music bgm_campus_morning fadeout 0.4 fadein 0.4
-        return
+            $ add_affinity("darya", 1)
     play music bgm_daily_life fadeout 0.4 fadein 0.4
     return
 
 
 # =============================================================================
-# МИНИ-ИГРА 3: «СБОЙ ВРЕМЕНИ» (Калибровка аномальных часов в Старом крыле)
+# МИНИ-ИГРА 4: «ПОИСК КНИГ В БИБЛИОТЕКЕ» (Сцена 5 — читальный зал)
+# =============================================================================
+
+init python:
+    LIBRARY_SHELVES = [
+        ("Полка А1", "Высшая математика", False, "Том по матанализу — пригодится позже, но сейчас нужно другое."),
+        ("Полка А2", "Теоретическая механика", True, "Нашли первый нужный том! Закладка точно на нужной теме."),
+        ("Полка А3", "Справочник ГОСТов", False, "Огромный справочник по черчению — тяжеловат для нашей задачи."),
+        ("Полка Б1", "История физики", False, "Интересные очерки, но в списке задания этой книги нет."),
+        ("Полка Б2", "Алгоритмы и графы", True, "Отлично! Второй нужный учебник прямо на средней полке."),
+        ("Полка Б3", "Лабораторный практикум 1998", False, "Слишком старое издание — страницы рассыпаются."),
+        ("Полка В1", "Студенческая газета", False, "Заметка про столовую и расписание кружков."),
+        ("Полка В2", "Английский технический", False, "Словарь терминов — сегодня не нужен."),
+        ("Полка В3", "Архив истории кампуса", True, "Есть! Третья папка — внутри даже упоминаются старые легенды студсовета."),
+    ]
+
+    class LibrarySearchState:
+        def __init__(self):
+            self.checked = set()
+            self.found = 0
+            self.checks_left = 6
+            self.feedback = "Найдите 3 нужных издания: Механика, Алгоритмы и Архив кампуса."
+            self.feedback_color = "#cbd5e1"
+            self.done = False
+            self.won = False
+
+        def inspect(self, idx):
+            if self.done or idx in self.checked:
+                return
+            self.checked.add(idx)
+            self.checks_left -= 1
+            renpy.sound.play("audio/sfx/sfx_page_turn.wav")
+            _, title, is_target, msg = LIBRARY_SHELVES[idx]
+            if is_target:
+                self.found += 1
+                renpy.sound.play("audio/sfx/sfx_success.wav")
+                self.feedback = "{} — {}".format(title, msg)
+                self.feedback_color = "#86efac"
+                if self.found >= 3:
+                    self.done = True
+                    self.won = True
+            else:
+                renpy.sound.play("audio/sfx/sfx_fail.wav")
+                self.feedback = "{} — {}".format(title, msg)
+                self.feedback_color = "#fde68a"
+                if self.checks_left <= 0:
+                    self.done = True
+                    self.won = False
+            renpy.restart_interaction()
+
+screen minigame_library_screen(st):
+    modal True
+    zorder 50
+
+    add Solid("#090f18cc")
+
+    frame:
+        xalign 0.5 yalign 0.5
+        xsize 1500 ysize 880
+        background "#121a26f5"
+        padding (46, 34)
+
+        vbox:
+            spacing 20
+            xfill True
+
+            hbox:
+                xfill True
+                vbox:
+                    spacing 4
+                    text "МИНИ-ИГРА · ЧИТАЛЬНЫЙ ЗАЛ БИБЛИОТЕКИ" size 25 color "#bde0a8"
+                    text "Найдите 3 книги для задания" size 44 color "#ffffff"
+                hbox:
+                    xalign 1.0 yalign 0.5 spacing 26
+                    text "Найдено: [st.found] / 3" size 28 color "#86efac" yalign 0.5
+                    text "Попыток: [st.checks_left]" size 28 color ("#fde68a" if st.checks_left > 2 else "#fca5a5") yalign 0.5
+                    textbutton "Пропустить":
+                        action Return("skipped")
+                        background "#29384d"
+                        hover_background "#415673"
+                        padding (22, 10)
+                        text_size 25
+
+            if not st.done:
+                grid 3 3:
+                    xalign 0.5
+                    spacing 18
+                    for idx, shelf in enumerate(LIBRARY_SHELVES):
+                        $ code, title, is_target, _ = shelf
+                        $ was_checked = idx in st.checked
+                        $ btn_bg = ("#1a4d36" if (was_checked and is_target) else ("#262c38" if was_checked else "#1d2b40"))
+                        button:
+                            xsize 430 ysize 150
+                            background btn_bg
+                            hover_background (btn_bg if was_checked else "#2e4669")
+                            padding (22, 16)
+                            action Function(st.inspect, idx)
+                            vbox:
+                                spacing 8
+                                text code size 24 color "#93c5fd"
+                                text title size 28 color ("#86efac" if (was_checked and is_target) else ("#64748b" if was_checked else "#f8fafc"))
+
+                frame:
+                    background "#0b111c"
+                    padding (24, 16)
+                    xfill True
+                    text st.feedback size 26 color st.feedback_color xalign 0.5
+            else:
+                null height 30
+                frame:
+                    background ("#143829" if st.won else "#283347")
+                    padding (40, 36)
+                    xfill True
+                    vbox:
+                        spacing 18
+                        xalign 0.5
+                        if st.won:
+                            text "Все материалы собраны!" size 48 color "#86efac" xalign 0.5
+                            text "Вы быстро нашли нужные тома, и в запасе даже осталось время поболтать." size 30 color "#ecfdf5" xalign 0.5
+                        else:
+                            text "Нужный раздел найден с подсказкой друга" size 44 color "#fde68a" xalign 0.5
+                            text "Друг детства заметил нужный стеллаж у окна и помог собрать оставшиеся книги." size 29 color "#f1f5f9" xalign 0.5
+                        null height 10
+                        hbox:
+                            xalign 0.5 spacing 28
+                            if not st.won:
+                                textbutton "Поискать ещё раз":
+                                    action Return("retry")
+                                    background "#334155"
+                                    hover_background "#475569"
+                                    padding (30, 16)
+                                    text_size 28
+                            textbutton "Продолжить":
+                                action Return("won" if st.won else "lost")
+                                background "#2563eb"
+                                hover_background "#3b82f6"
+                                padding (42, 16)
+                                text_size 30
+
+label minigame_library_search:
+    $ renpy.sound.play("audio/sfx/sfx_page_turn.wav")
+    play music bgm_minigame fadeout 0.4 fadein 0.4
+    label .loop:
+        $ _lib_state = LibrarySearchState()
+        call screen minigame_library_screen(_lib_state)
+        if _return == "retry":
+            jump .loop
+        if _return == "won":
+            $ minigame_library_won = True
+            $ add_affinity("friend", 1)
+    play music bgm_daily_life fadeout 0.4 fadein 0.4
+    return
+
+
+# =============================================================================
+# МИНИ-ИГРА 5: «СБОЙ ВРЕМЕНИ» (Сцена 6 — калибровка аномальных часов)
 # =============================================================================
 
 init python:
@@ -514,12 +843,9 @@ screen minigame_clock_screen(st):
                 fixed:
                     xalign 0.5
                     xsize track_w ysize 110
-                    # Подложка трека
                     add Solid("#1b2538") xsize track_w ysize 74 yalign 0.5
-                    # Золотая целевая зона
                     add Solid("#ca8a04cc") xpos zone_x xsize zone_w ysize 74 yalign 0.5
                     add Solid("#fde047") xpos (zone_x + zone_w // 2 - 2) xsize 4 ysize 74 yalign 0.5
-                    # Движущаяся стрелка-бегунок
                     add Solid("#38bdf8") xpos needle_x xsize 20 ysize 104 yalign 0.5
 
                 textbutton "ЗАФИКСИРОВАТЬ (Пробел)":
@@ -567,7 +893,7 @@ screen minigame_clock_screen(st):
                                 padding (42, 16)
                                 text_size 30
 
-label minigame_clock_anomaly(from_menu=False):
+label minigame_clock_anomaly:
     $ renpy.sound.play("audio/sfx/sfx_clock_tick.wav")
     label .loop:
         $ _clk_state = ClockAnomalyState()
@@ -576,85 +902,5 @@ label minigame_clock_anomaly(from_menu=False):
             jump .loop
         if _return == "won":
             $ minigame_clock_won = True
+            $ add_mystery(1)
     return
-
-
-# =============================================================================
-# ХАБ МИНИ-ИГР ИЗ ГЛАВНОГО МЕНЮ (АРКАДА)
-# =============================================================================
-
-label play_arcade_map:
-    scene bg university_corridor with fade_scene
-    call minigame_campus_map(from_menu=True)
-    return
-
-label play_arcade_memory:
-    scene bg cafeteria with fade_scene
-    call minigame_darya_memory(from_menu=True)
-    return
-
-label play_arcade_clock:
-    scene bg old_wing with fade_scene
-    play music bgm_mystery_wing fadeout 0.4 fadein 0.4
-    call minigame_clock_anomaly(from_menu=True)
-    play music bgm_campus_morning fadeout 0.4 fadein 0.4
-    return
-
-screen minigames_hub():
-    tag menu
-    use game_menu("Мини-игры"):
-        text "Запустите любую мини-игру отдельно или пройдите их по ходу сюжета." size 30 color "#cbd5e1"
-        null height 6
-        vbox:
-            spacing 24
-            frame:
-                background "#1b283b"
-                padding (28, 22)
-                xfill True
-                hbox:
-                    xfill True
-                    vbox:
-                        spacing 6
-                        text "1. Навигатор по Бауманке" size 34 color "#fde68a"
-                        text "Проведите первокурсника к аудитории 314-Ю по переходам и этажам." size 25 color "#cbd5e1"
-                    textbutton "Играть":
-                        action Start("play_arcade_map")
-                        xalign 1.0 yalign 0.5
-                        background "#2563eb"
-                        hover_background "#3b82f6"
-                        padding (34, 14)
-                        text_size 28
-            frame:
-                background "#1b283b"
-                padding (28, 22)
-                xfill True
-                hbox:
-                    xfill True
-                    vbox:
-                        spacing 6
-                        text "2. Битва памяти с Дарьей" size 34 color "#f5bfd0"
-                        text "Мемори на имена одногруппников — побейте рекорд Дарьи в 12 ходов." size 25 color "#cbd5e1"
-                    textbutton "Играть":
-                        action Start("play_arcade_memory")
-                        xalign 1.0 yalign 0.5
-                        background "#2563eb"
-                        hover_background "#3b82f6"
-                        padding (34, 14)
-                        text_size 28
-            frame:
-                background "#1b283b"
-                padding (28, 22)
-                xfill True
-                hbox:
-                    xfill True
-                    vbox:
-                        spacing 6
-                        text "3. Сбой времени (Старое крыло)" size 34 color "#93c5fd"
-                        text "Остановите три аномальных циферблата в золотой зоне." size 25 color "#cbd5e1"
-                    textbutton "Играть":
-                        action Start("play_arcade_clock")
-                        xalign 1.0 yalign 0.5
-                        background "#2563eb"
-                        hover_background "#3b82f6"
-                        padding (34, 14)
-                        text_size 28
