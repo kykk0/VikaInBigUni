@@ -1,3 +1,4 @@
+# 12 фонов 1920x1080 в стиле Бауманки
 image bg university_exterior = "images/backgrounds/01_university_exterior.png"
 image bg university_corridor = "images/backgrounds/02_university_corridor.png"
 image bg classroom = "images/backgrounds/03_classroom.png"
@@ -6,3 +7,15 @@ image bg library = "images/backgrounds/05_library.png"
 image bg dormitory = "images/backgrounds/06_dormitory.png"
 image bg old_wing = "images/backgrounds/07_old_wing_corridor.png"
 image bg old_classroom = "images/backgrounds/08_old_classroom.png"
+image bg stadium = "images/backgrounds/09_stadium.png"
+image bg student_council = "images/backgrounds/10_student_council.png"
+image bg ladozhskaya_street = "images/backgrounds/11_ladozhskaya_street.png"
+image bg holy_tubus_hall = "images/backgrounds/12_holy_tubus_hall.png"
+
+# 6 полноэкранных CG-сцен 1920x1080
+image cg old_wing_clock = "images/cg/cg_old_wing_clock.png"
+image cg summon_saber = "images/cg/cg_summon_saber.png"
+image cg stadium_kalina = "images/cg/cg_stadium_kalina.png"
+image cg route_animechnik = "images/cg/cg_route_animechnik.png"
+image cg route_yuji = "images/cg/cg_route_yuji.png"
+image cg route_friend = "images/cg/cg_route_friend.png"

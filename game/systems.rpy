@@ -50,48 +50,48 @@ init python:
             persistent.unlocked_endings.add(ending_id)
             renpy.save_persistent()
 
-    # Каталог CG-сцен (для подключения Ваней по мере готовности сцен)
+    # Каталог CG-сцен (все 6 иллюстраций готовы 1920x1080)
     GALLERY_CGS = [
         {
             "id": "cg_old_wing_clock",
             "title": "Старое крыло · Сбой времени",
             "desc": "Вечерний коридор старого крыла, где часы показывают неверную дату.",
-            "image": "images/backgrounds/07_old_wing_corridor.png",
+            "image": "images/cg/cg_old_wing_clock.png",
             "hint": "Дойдите до сцены в Старом крыле.",
         },
         {
             "id": "cg_summon_saber",
             "title": "Призыв Сейбера (Анимечник)",
             "desc": "Первое появление обладателя меча Ладожской улицы в старой аудитории.",
-            "image": "images/backgrounds/08_old_classroom.png",
+            "image": "images/cg/cg_summon_saber.png",
             "hint": "Откроется в следующей главе (сцена призыва).",
         },
         {
             "id": "cg_stadium_kalina",
             "title": "Матч против Берсерка",
             "desc": "Столкновение на университетском стадионе с легендарным футболистом.",
-            "image": "images/backgrounds/01_university_exterior.png",
+            "image": "images/cg/cg_stadium_kalina.png",
             "hint": "Откроется в общей ветке войны за Святой тубус.",
         },
         {
             "id": "cg_route_animechnik",
             "title": "Рут Анимечника",
-            "desc": "Ключевая романтическая сцена ветки Сейбера.",
-            "image": "images/backgrounds/02_university_corridor.png",
+            "desc": "Вечерняя прогулка на закате по осенней Ладожской улице.",
+            "image": "images/cg/cg_route_animechnik.png",
             "hint": "Откроется на романтической ветке Анимечника.",
         },
         {
             "id": "cg_route_yuji",
             "title": "Рут Юдзи Балабанова",
-            "desc": "Ключевая романтическая сцена ветки Юдзи.",
-            "image": "images/backgrounds/03_classroom.png",
+            "desc": "Тихий вечер в аудитории и одни наушники на двоих.",
+            "image": "images/cg/cg_route_yuji.png",
             "hint": "Откроется на романтической ветке Юдзи.",
         },
         {
             "id": "cg_route_friend",
             "title": "Рут Друга детства",
-            "desc": "Ключевая романтическая сцена ветки Друга детства.",
-            "image": "images/backgrounds/05_library.png",
+            "desc": "Осенний двор университета под падающими золотыми листьями.",
+            "image": "images/cg/cg_route_friend.png",
             "hint": "Откроется на романтической ветке Друга детства.",
         },
     ]

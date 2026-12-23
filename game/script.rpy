@@ -358,19 +358,21 @@ label strange_room:
     play sound sfx_clock_tick
     "Часы на стене показывали вечер. На следующих часах дата не совпадала с сегодняшней. Я остановилась."
     play sound sfx_anomaly
-    show vika surprised at pos_center, anim_shake with flash_anomaly
+    scene cg old_wing_clock with flash_anomaly
 
     menu:
         "Осмотреть стену возле часов":
             $ found_club_emblem = True
             $ add_mystery(1)
             call minigame_clock_anomaly
+            scene bg old_wing with dissolve_fast
             show vika worried at pos_left
             if minigame_clock_won:
                 "Как только стрелки на мгновение замерли, свет лёг на потемневшую табличку — под слоем пыли проступила старая эмблема студенческого кружка. Название разобрать не удалось."
             else:
                 "На потемневшей табличке я заметила старую эмблему студенческого кружка. Название разобрать не удалось."
         "Вернуться к лестнице":
+            scene bg old_wing with dissolve_fast
             show vika worried at pos_left
             "Я решила вернуться тем же путём, пока окончательно не заблудилась."
 
