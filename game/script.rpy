@@ -249,6 +249,7 @@ label campus_week:
     play sound sfx_bell
     play music bgm_daily_life fadeout 0.8 fadein 0.8
     scene bg classroom with fade_scene
+    call choose_vika_outfit
     show vika neutral at pos_far_left with dissolve_fast
     show teacher strict at enter_center
     show yudzi neutral at pos_far_right with dissolve_fast

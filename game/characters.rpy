@@ -6,16 +6,19 @@ default vika_outfit = "casual"
 init -4 python:
     def char_sprite(filename, tag):
         return At(
-            Transform("images/characters/" + filename, xysize=(840, 1260), fit="contain"),
+            Transform("images/characters/" + filename, xysize=(780, 1170), fit="contain"),
             speaker_focus_tf(tag)
         )
 
     def vika_outfit_sprite(emotion):
+        t_festive = Transform("images/characters/vika_festive_" + emotion + ".png", xysize=(780, 1170), fit="contain")
+        t_street = Transform("images/characters/vika_street_" + emotion + ".png", xysize=(780, 1170), fit="contain")
+        t_casual = Transform("images/characters/vika_" + emotion + ".png", xysize=(780, 1170), fit="contain")
         return At(
             ConditionSwitch(
-                "vika_outfit == 'festive'", Transform("images/characters/vika_festive_" + emotion + ".png", xysize=(840, 1260), fit="contain"),
-                "vika_outfit == 'street'", Transform("images/characters/vika_street_" + emotion + ".png", xysize=(840, 1260), fit="contain"),
-                "True", Transform("images/characters/vika_" + emotion + ".png", xysize=(840, 1260), fit="contain"),
+                "vika_outfit == 'festive'", t_festive,
+                "vika_outfit == 'street'", t_street,
+                "True", t_casual,
             ),
             speaker_focus_tf("vika")
         )

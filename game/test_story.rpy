@@ -33,15 +33,15 @@ testsuite story_paths:
         click "Южная лестница на 3 этаж"
         click "Чётная сторона вглубь коридора (310 → 314-Ю)"
         click "Продолжить"
-        # 2. Знакомство с Юдзи + Мини-игра «Лабораторная с Юдзи»
+        # 2. Знакомство с Юдзи + Мини-игра «Практикум с Юдзи»
         advance until screen "choice"
         click "Поблагодарить Юдзи лично"
         advance until screen "minigame_lab_screen"
         click "3. Время полёта t = 4.5 килограмма"
-        click "3. total = i (вместо total += i)"
+        click "3. total = i"
         click "4. 100 / (5 * 2) = 40"
         click "Продолжить"
-        # 3. Вызов Дарьи + Мини-игра «Битва памяти»
+        # 3. Вызов Дарьи + Мини-игра «Вызов Дарьи»
         advance until screen "choice"
         click "Принять вызов"
         advance until screen "minigame_memory_screen"
@@ -49,6 +49,11 @@ testsuite story_paths:
         # 4. Друг детства
         advance until screen "choice"
         click "Провести свободный час с другом"
+        # Смена наряда на новый учебный день
+        advance until screen "wardrobe_choice_screen"
+        click "Прогулочный"
+        click "Подтвердить наряд"
+        assert eval (vika_outfit == "street")
         # 5. Библиотека + Мини-игра «Поиск книг»
         advance until screen "minigame_library_screen"
         click "Теоретическая механика"
@@ -92,6 +97,9 @@ testsuite story_paths:
         click "Отнестись к предложению спокойно"
         advance until screen "choice"
         click "Присоединиться к одногруппникам"
+        advance until screen "wardrobe_choice_screen"
+        click "Повседневный"
+        click "Подтвердить наряд"
         advance until screen "minigame_library_screen"
         click "Пропустить"
         advance until screen "choice"

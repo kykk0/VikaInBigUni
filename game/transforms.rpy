@@ -1,4 +1,4 @@
-# Позиции персонажей на сцене, переходы и ATL-анимации
+# Позиции персонажей на сцене, переходы и ATL-анимации (без мигания и выхода за границы окна)
 
 define fade_scene = Fade(0.32, 0.10, 0.32)
 define dissolve_fast = Dissolve(0.22)
@@ -18,11 +18,15 @@ init -10 python:
     def speaker_focus_fn(tag):
         def _fn(trans, st, at):
             sp = store.current_speaker
-            if sp is None or sp == tag:
-                trans.matrixcolor = IdentityMatrix()
-            else:
-                trans.matrixcolor = BrightnessMatrix(-0.15) * SaturationMatrix(0.84)
-            return 0.06
+            should_dim = (sp is not None and sp != tag)
+            prev = getattr(trans, "_last_dim_state", None)
+            if prev != should_dim:
+                trans._last_dim_state = should_dim
+                if should_dim:
+                    trans.matrixcolor = BrightnessMatrix(-0.15) * SaturationMatrix(0.84)
+                else:
+                    trans.matrixcolor = IdentityMatrix()
+            return 0.12
         return _fn
 
 init -5:
@@ -30,177 +34,121 @@ init -5:
         function speaker_focus_fn(tag)
 
 # --- Базовые позиции на экране (1920x1080) ---
-# Все спрайты имеют xysize (840, 1260), якорь по центру снизу (0.5, 1.0), ypos 1245
+# Все спрайты имеют xysize (780, 1170), якорь (0.5, 1.0), ypos 1215 -> верх кадра на +45px (голова никогда не обрезается!)
 
 transform pos_far_left:
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     alpha 1.0
     zoom 1.0
-    ease 0.45 xpos 0.15
-    block:
-        ease 1.9 yoffset -5
-        ease 1.9 yoffset 0
-        repeat
+    ease 0.42 xpos 0.15
 
 transform pos_left:
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     alpha 1.0
     zoom 1.0
-    ease 0.45 xpos 0.24
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
+    ease 0.42 xpos 0.24
 
 transform pos_mid_left:
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     alpha 1.0
     zoom 1.0
-    ease 0.45 xpos 0.35
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
+    ease 0.42 xpos 0.35
 
 transform pos_center:
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     alpha 1.0
     zoom 1.0
-    ease 0.45 xpos 0.50
-    block:
-        ease 1.9 yoffset -5
-        ease 1.9 yoffset 0
-        repeat
+    ease 0.42 xpos 0.50
 
 transform pos_mid_right:
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     alpha 1.0
     zoom 1.0
-    ease 0.45 xpos 0.65
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
+    ease 0.42 xpos 0.65
 
 transform pos_right:
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     alpha 1.0
     zoom 1.0
-    ease 0.45 xpos 0.76
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
+    ease 0.42 xpos 0.76
 
 transform pos_far_right:
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     alpha 1.0
     zoom 1.0
-    ease 0.45 xpos 0.85
-    block:
-        ease 1.9 yoffset -5
-        ease 1.9 yoffset 0
-        repeat
+    ease 0.42 xpos 0.85
 
 # --- Входы и выходы ---
 
 transform enter_left(target_x=0.24):
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     xpos -0.14
     alpha 0.0
     zoom 1.0
-    easeout_cubic 0.55 xpos target_x alpha 1.0
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
+    easeout_cubic 0.50 xpos target_x alpha 1.0
 
 transform enter_right(target_x=0.76):
     anchor (0.5, 1.0)
-    ypos 1245
+    ypos 1215
     xpos 1.14
     alpha 0.0
     zoom 1.0
-    easeout_cubic 0.55 xpos target_x alpha 1.0
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
+    easeout_cubic 0.50 xpos target_x alpha 1.0
 
 transform enter_center:
     anchor (0.5, 1.0)
-    ypos 1275
+    ypos 1245
     xpos 0.50
     alpha 0.0
     zoom 0.98
-    easeout_cubic 0.45 ypos 1245 alpha 1.0 zoom 1.0
-    block:
-        ease 1.9 yoffset -5
-        ease 1.9 yoffset 0
-        repeat
+    easeout_cubic 0.42 ypos 1215 alpha 1.0 zoom 1.0
 
 transform exit_left:
-    easein_cubic 0.45 xpos -0.16 alpha 0.0
+    easein_cubic 0.42 xpos -0.16 alpha 0.0
 
 transform exit_right:
-    easein_cubic 0.45 xpos 1.16 alpha 0.0
+    easein_cubic 0.42 xpos 1.16 alpha 0.0
 
+# Приближение: зум 1.05 + смещение ypos 1265, чтобы голова оставалась строго внутри окна (+36px от верхнего края)
 transform step_closer(target_x=0.50):
     anchor (0.5, 1.0)
-    ypos 1245
-    ease 0.50 xpos target_x zoom 1.08
-    block:
-        ease 1.8 yoffset -4
-        ease 1.8 yoffset 0
-        repeat
+    alpha 1.0
+    ease 0.48 xpos target_x ypos 1265 zoom 1.05
 
-# --- Экспрессивные микро-анимации (накладываются поверх позиции) ---
+# --- Экспрессивные однократные микро-анимации (не конфликтуют с позициями и не вызывают мигания) ---
 
 transform anim_hop:
-    ease 0.11 yoffset -28
+    yoffset 0
+    ease 0.11 yoffset -20
     ease 0.13 yoffset 0
-    ease 0.08 yoffset -10
+    ease 0.08 yoffset -8
     ease 0.09 yoffset 0
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
 
 transform anim_nod:
-    ease 0.14 yoffset 18
+    yoffset 0
+    ease 0.14 yoffset 16
     ease 0.16 yoffset 0
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
 
 transform anim_shake:
-    linear 0.05 xoffset -13
-    linear 0.05 xoffset 13
-    linear 0.05 xoffset -9
-    linear 0.05 xoffset 9
-    linear 0.05 xoffset -4
+    xoffset 0
+    linear 0.05 xoffset -11
+    linear 0.05 xoffset 11
+    linear 0.05 xoffset -7
+    linear 0.05 xoffset 7
+    linear 0.05 xoffset -3
     linear 0.05 xoffset 0
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
 
 transform anim_lean_in:
-    ease 0.22 zoom 1.05
-    ease 0.28 zoom 1.00
-    block:
-        ease 1.85 yoffset -5
-        ease 1.85 yoffset 0
-        repeat
+    ease 0.22 zoom 1.03 ypos 1245
+    ease 0.28 zoom 1.00 ypos 1215
 
 # --- Камера и UI-анимации ---
 
@@ -225,13 +173,13 @@ transform location_slide_in:
     easeout_cubic 0.40 xoffset 0 alpha 1.0
 
 transform window_fade_in:
-    yoffset 14 alpha 0.0
-    easeout_cubic 0.24 yoffset 0 alpha 1.0
+    yoffset 10 alpha 0.0
+    easeout_cubic 0.20 yoffset 0 alpha 1.0
 
 transform choice_pop_in(delay_t=0.0):
-    alpha 0.0 yoffset 16
+    alpha 0.0 yoffset 14
     pause delay_t
-    easeout_cubic 0.24 alpha 1.0 yoffset 0
+    easeout_cubic 0.22 alpha 1.0 yoffset 0
 
 # --- Атмосферные частицы ---
 
