@@ -15,8 +15,20 @@ define config.history_length = 250
 define config.check_conflicting_properties = True
 define config.screen_width = 1920
 define config.screen_height = 1080
+define config.thumbnail_width = 320
+define config.thumbnail_height = 180
 
 init python:
+    def _sync_save_name():
+        loc = getattr(store, "location_name", "")
+        if loc:
+            store.save_name = loc
+        elif not getattr(store, "save_name", ""):
+            store.save_name = "Вика в большом университете"
+
+    if _sync_save_name not in config.interact_callbacks:
+        config.interact_callbacks.append(_sync_save_name)
+
     build.classify('**~', None)
     build.classify('**.bak', None)
     build.classify('**/.**', None)

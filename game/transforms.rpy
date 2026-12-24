@@ -9,16 +9,21 @@ default current_speaker = None
 default ambient_mode = "none"
 
 init -10 python:
-    def make_speaker_cb(tag):
-        def _cb(event, interact=True, **kwargs):
-            if event == "begin":
-                store.current_speaker = tag
-        return _cb
+    class SpeakerCallback(object):
+        def __init__(self, tag):
+            self.tag = tag
 
-    def speaker_focus_fn(tag):
-        def _fn(trans, st, at):
+        def __call__(self, event, interact=True, **kwargs):
+            if event == "begin":
+                store.current_speaker = self.tag
+
+    class SpeakerFocusFn(object):
+        def __init__(self, tag):
+            self.tag = tag
+
+        def __call__(self, trans, st, at):
             sp = store.current_speaker
-            should_dim = (sp is not None and sp != tag)
+            should_dim = (sp is not None and sp != self.tag)
             prev = getattr(trans, "_last_dim_state", None)
             if prev != should_dim:
                 trans._last_dim_state = should_dim
@@ -27,7 +32,12 @@ init -10 python:
                 else:
                     trans.matrixcolor = IdentityMatrix()
             return 0.12
-        return _fn
+
+    def make_speaker_cb(tag):
+        return SpeakerCallback(tag)
+
+    def speaker_focus_fn(tag):
+        return SpeakerFocusFn(tag)
 
 init -5:
     transform speaker_focus_tf(tag):

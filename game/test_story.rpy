@@ -34,7 +34,57 @@ testsuite story_paths:
         run SetVariable("mystery_points", 0)
         run SetVariable("vika_outfit", "casual")
 
-    # 1. Полное прохождение с пролога до Истинного мистического финала (проверяет все 4 акта + 7 мини-игр!)
+    # 1. Проверка реального сохранения и загрузки из игры (как живой игрок)
+    testcase save_and_load_works:
+        click "Начать"
+        advance until screen "wardrobe_choice_screen"
+        click "Подтвердить наряд"
+        advance until screen "choice"
+        click "Сохранить"
+        assert screen "save"
+        click "1"
+        click "Ячейка 1"
+        if screen "confirm":
+            click "Да"
+        assert eval (renpy.can_load("1-1"))
+        click "Главное меню"
+        if screen "confirm":
+            click "Да"
+        assert screen "main_menu"
+        click "Загрузить"
+        assert screen "load"
+        click "1"
+        click "Ячейка 1"
+        assert screen "choice"
+        assert eval (location_name != "")
+
+    # 2. Проверка переходов по главам из меню паузы и главного меню
+    testcase chapter_select_works:
+        click "Сохранить"
+        assert screen "save"
+        click "Главное меню"
+        if screen "confirm":
+            click "Да"
+        assert screen "main_menu"
+        click "Главы"
+        assert screen "chapters"
+        click "Акт II"
+        click "Глава 4 · Призыв Сейбера"
+        advance until screen "minigame_summon_screen"
+        click "Пропустить"
+        advance until screen "choice"
+        click "Сохранить"
+        assert screen "save"
+        click "Главы"
+        assert screen "chapters"
+        click "Акт IV · Финалы"
+        click "Развилка · Выбор любого рута"
+        if screen "confirm":
+            click "Да"
+        advance until screen "choice"
+        assert eval (saved_sergei_data == True and mystery_points >= 4)
+
+    # 3. Полное прохождение с пролога до Истинного мистического финала (проверяет все 4 акта и мини-игры!)
     testcase full_run_true_mystery:
         run Jump("start")
         advance until screen "wardrobe_choice_screen"

@@ -1,5 +1,7 @@
 # Пользовательский интерфейс: диалоги, главное меню, навигация, сохранения, настройки и история
 
+define _game_menu_screen = "save"
+
 screen say(who, what):
     window at window_fade_in:
         id "window"
@@ -78,11 +80,12 @@ screen main_menu():
             text "Вика в большом университете" size 60 color "#ffffff" xalign 0.5 text_align 0.5 outlines [(3, "#000000aa", 0, 0)]
             add Solid("#60a5fa44") xsize 620 ysize 2 xalign 0.5
             null height 8
-            textbutton "Начать" action Start() xalign 0.5 xsize 460 background "#1e40af" hover_background "#2563eb" padding (28, 16) text_size 32 text_xalign 0.5 text_color "#ffffff"
-            textbutton "Загрузить" action ShowMenu("load") xalign 0.5 xsize 460 background "#192b45" hover_background "#2a4770" padding (28, 16) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
-            textbutton "Галерея" action ShowMenu("gallery") xalign 0.5 xsize 460 background "#192b45" hover_background "#2a4770" padding (28, 16) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
-            textbutton "Настройки" action ShowMenu("preferences") xalign 0.5 xsize 460 background "#192b45" hover_background "#2a4770" padding (28, 16) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
-            textbutton "Выход" action Quit(confirm=not main_menu) xalign 0.5 xsize 460 background "#232a36" hover_background "#522b38" padding (28, 16) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
+            textbutton "Начать" action Start() xalign 0.5 xsize 460 background "#1e40af" hover_background "#2563eb" padding (28, 15) text_size 32 text_xalign 0.5 text_color "#ffffff"
+            textbutton "Главы" action ShowMenu("chapters") xalign 0.5 xsize 460 background "#192b45" hover_background "#2a4770" padding (28, 15) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
+            textbutton "Загрузить" action ShowMenu("load") xalign 0.5 xsize 460 background "#192b45" hover_background "#2a4770" padding (28, 15) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
+            textbutton "Галерея" action ShowMenu("gallery") xalign 0.5 xsize 460 background "#192b45" hover_background "#2a4770" padding (28, 15) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
+            textbutton "Настройки" action ShowMenu("preferences") xalign 0.5 xsize 460 background "#192b45" hover_background "#2a4770" padding (28, 15) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
+            textbutton "Выход" action Quit(confirm=not main_menu) xalign 0.5 xsize 460 background "#232a36" hover_background "#522b38" padding (28, 15) text_size 32 text_xalign 0.5 text_color "#f1f5f9"
 
 screen navigation():
     frame:
@@ -90,24 +93,25 @@ screen navigation():
         background "#0e1726e8"
         padding (22, 30)
         vbox:
-            spacing 14
+            spacing 12
             xfill True
             text "Меню" size 38 color "#93c5fd" xpos 8
             add Solid("#60a5fa33") xsize 310 ysize 2
-            null height 6
-            textbutton "Вернуться" action Return() xsize 310 background "#1e3a5f" hover_background "#2b5285" padding (20, 13) text_size 28 text_color "#ffffff"
-            textbutton "История" action ShowMenu("history") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 13) text_size 28 text_color "#e2e8f0" text_selected_color "#ffffff"
+            null height 4
+            textbutton "Вернуться" action Return() xsize 310 background "#1e3a5f" hover_background "#2b5285" padding (20, 11) text_size 27 text_color "#ffffff"
+            textbutton "Главы" action ShowMenu("chapters") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 11) text_size 27 text_color "#e2e8f0" text_selected_color "#ffffff"
+            textbutton "История" action ShowMenu("history") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 11) text_size 27 text_color "#e2e8f0" text_selected_color "#ffffff"
             if not main_menu:
-                textbutton "Отношения" action ShowMenu("relationships") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 13) text_size 28 text_color "#e2e8f0" text_selected_color "#ffffff"
-            textbutton "Галерея" action ShowMenu("gallery") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 13) text_size 28 text_color "#e2e8f0" text_selected_color "#ffffff"
+                textbutton "Отношения" action ShowMenu("relationships") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 11) text_size 27 text_color "#e2e8f0" text_selected_color "#ffffff"
+            textbutton "Галерея" action ShowMenu("gallery") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 11) text_size 27 text_color "#e2e8f0" text_selected_color "#ffffff"
             if not main_menu:
-                textbutton "Сохранить" action ShowMenu("save") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 13) text_size 28 text_color "#e2e8f0" text_selected_color "#ffffff"
-            textbutton "Загрузить" action ShowMenu("load") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 13) text_size 28 text_color "#e2e8f0" text_selected_color "#ffffff"
-            textbutton "Настройки" action ShowMenu("preferences") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 13) text_size 28 text_color "#e2e8f0" text_selected_color "#ffffff"
+                textbutton "Сохранить" action ShowMenu("save") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 11) text_size 27 text_color "#e2e8f0" text_selected_color "#ffffff"
+            textbutton "Загрузить" action ShowMenu("load") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 11) text_size 27 text_color "#e2e8f0" text_selected_color "#ffffff"
+            textbutton "Настройки" action ShowMenu("preferences") xsize 310 background "#162336" hover_background "#263c5c" selected_background "#2563eb" padding (20, 11) text_size 27 text_color "#e2e8f0" text_selected_color "#ffffff"
             if not main_menu:
-                textbutton "Главное меню" action MainMenu() xsize 310 background "#1b2636" hover_background "#2f425c" padding (20, 13) text_size 28 text_color "#e2e8f0"
-            null height 10
-            textbutton "Выход" action Quit(confirm=True) xsize 310 background "#232a36" hover_background "#522b38" padding (20, 13) text_size 28 text_color "#f8fafc"
+                textbutton "Главное меню" action MainMenu() xsize 310 background "#1b2636" hover_background "#2f425c" padding (20, 11) text_size 27 text_color "#e2e8f0"
+            null height 8
+            textbutton "Выход" action Quit(confirm=True) xsize 310 background "#232a36" hover_background "#522b38" padding (20, 11) text_size 27 text_color "#f8fafc"
 
 screen game_menu(title):
     tag menu
@@ -128,40 +132,74 @@ screen game_menu(title):
 
 screen save():
     tag menu
-    use file_slots("Сохранить")
+    on "show" action If(FileCurrentPage() == "auto", FilePage("1"))
+    use file_slots("Сохранить", is_save=True)
 
 screen load():
     tag menu
-    use file_slots("Загрузить")
+    use file_slots("Загрузить", is_save=False)
 
-screen file_slots(title):
+screen file_slots(title, is_save=False):
     use game_menu(title):
         hbox:
-            spacing 18
+            spacing 12
             yalign 0.5
-            textbutton "‹" action FilePagePrevious() background "#1b2b42" hover_background "#2d486e" padding (22, 8) text_size 32 text_color "#ffffff"
-            frame:
-                background "#152133"
-                padding (26, 10)
-                text "Страница: [FilePageName(auto='Авто', quick='Быстрые')]" size 28 color "#e2e8f0"
-            textbutton "›" action FilePageNext() background "#1b2b42" hover_background "#2d486e" padding (22, 8) text_size 32 text_color "#ffffff"
+            textbutton "‹" action FilePagePrevious() background "#1b2b42" hover_background "#2d486e" padding (18, 8) text_size 28 text_color "#ffffff"
+            for page_n in range(1, 6):
+                textbutton "[page_n]" action FilePage(page_n) background "#152133" hover_background "#263d5e" selected_background "#2563eb" padding (20, 8) text_size 26 text_color "#e2e8f0" text_selected_color "#ffffff"
+            textbutton "›" action FilePageNext() background "#1b2b42" hover_background "#2d486e" padding (18, 8) text_size 28 text_color "#ffffff"
+            null width 14
+            if not is_save:
+                textbutton "Авто" action FilePage("auto") background "#152133" hover_background "#263d5e" selected_background "#2563eb" padding (20, 8) text_size 25 text_color "#cbd5e1" text_selected_color "#ffffff"
+                textbutton "Быстрые" action FilePage("quick") background "#152133" hover_background "#263d5e" selected_background "#2563eb" padding (20, 8) text_size 25 text_color "#cbd5e1" text_selected_color "#ffffff"
+            else:
+                text "Страница [FilePageName(auto='Авто (только чтение)', quick='Быстрые')]" size 24 color "#93c5fd" yalign 0.5
 
         grid 2 4:
-            spacing 18
+            spacing 16
             for i in range(1, 9):
-                button:
-                    action FileAction(i)
-                    xsize 665 ysize 152
-                    background "#172538"
-                    hover_background "#284163"
-                    padding (24, 16)
-                    vbox:
-                        spacing 6
-                        hbox:
-                            xfill True
-                            text "Ячейка [i]" size 30 color "#ffffff"
-                            text FileTime(i, format="%d.%m.%Y %H:%M", empty="Пусто") size 24 color "#94a3b8" xalign 1.0 yalign 0.5
-                        text FileSaveName(i) size 24 color "#93c5fd" xmaximum 610
+                $ has_file = FileLoadable(i)
+                frame:
+                    xsize 668 ysize 144
+                    background "#152133"
+                    padding (12, 12)
+                    hbox:
+                        spacing 14
+                        xfill True yfill True
+                        button:
+                            action (FileSave(i) if is_save else FileLoad(i))
+                            xsize (556 if has_file else 644) yfill True
+                            background "#1a2a40"
+                            hover_background "#2a4468"
+                            insensitive_background "#121c2a"
+                            padding (10, 6)
+                            hbox:
+                                spacing 14
+                                yalign 0.5
+                                frame:
+                                    xsize 192 ysize 108
+                                    background "#0c1420"
+                                    padding (0, 0)
+                                    if has_file:
+                                        add FileScreenshot(i) xysize (192, 108) fit "cover"
+                                    else:
+                                        text "Пусто" size 21 color "#475569" xalign 0.5 yalign 0.5
+                                vbox:
+                                    spacing 5
+                                    yalign 0.5
+                                    text "Ячейка [i]" size 26 color ("#ffffff" if (is_save or has_file) else "#64748b")
+                                    text FileTime(i, format="%d.%m.%Y %H:%M", empty="Свободно") size 20 color "#94a3b8"
+                                    text FileSaveName(i) size 20 color "#93c5fd" xmaximum 325
+                        if has_file:
+                            textbutton "✕":
+                                action FileDelete(i)
+                                xsize 74 yfill True
+                                background "#2b1c26"
+                                hover_background "#7f1d1d"
+                                text_size 26
+                                text_color "#fca5a5"
+                                text_xalign 0.5
+                                text_yalign 0.5
 
 screen preferences():
     tag menu
