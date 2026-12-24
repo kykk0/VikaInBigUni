@@ -12,10 +12,11 @@ image bg student_council = "images/backgrounds/10_student_council.png"
 image bg ladozhskaya_street = "images/backgrounds/11_ladozhskaya_street.png"
 image bg holy_tubus_hall = "images/backgrounds/12_holy_tubus_hall.png"
 
-# 6 полноэкранных CG-сцен 1920x1080
+# 7 полноэкранных CG-сцен 1920x1080
 image cg old_wing_clock = "images/cg/cg_old_wing_clock.png"
 image cg summon_saber = "images/cg/cg_summon_saber.png"
 image cg stadium_kalina = "images/cg/cg_stadium_kalina.png"
 image cg route_animechnik = "images/cg/cg_route_animechnik.png"
 image cg route_yuji = "images/cg/cg_route_yuji.png"
 image cg route_friend = "images/cg/cg_route_friend.png"
+image cg true_ending = "images/cg/cg_true_ending.png"

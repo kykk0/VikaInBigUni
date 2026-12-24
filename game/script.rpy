@@ -155,6 +155,11 @@ label darya_scene:
     show yudzi neutral at enter_right(0.84)
     "За обедом несколько человек из группы сдвинули стулья к одному столу. Дарья Уруковна быстро сделала так, что разговаривали уже почти все."
     show darya smirk at pos_center, anim_lean_in
+    if vika_outfit == "festive":
+        d "Ого, Вика, какой нарядный кардиган! Ты сегодня на пару или сразу на обложку студгазеты?"
+        show vika smile at pos_far_left
+    elif vika_outfit == "street":
+        d "Оливковый стиль — уютно, Вика. Посмотрим, поможет ли это с памятью."
     d "Давайте проверим, кто успел запомнить имена. Я начну, а Вика пусть попробует лучше."
     show vika surprised at pos_far_left
     "Она улыбнулась мне с вызовом. Несколько человек повернулись в нашу сторону."
@@ -431,9 +436,4 @@ label threshold:
     "За дверью пустой аудитории раздался глухой звук. Я остановилась, положив руку на ручку."
 
     $ unlock_ending("end_prolog")
-    $ ambient_mode = "none"
-    hide screen location_label
-    stop music fadeout 1.4
-    scene expression Solid("#0c111a") with dissolve_slow
-    centered "Продолжение следует"
-    return
+    jump act2_summon

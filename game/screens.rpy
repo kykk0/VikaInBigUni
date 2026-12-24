@@ -76,7 +76,7 @@ screen main_menu():
             xalign 0.5 spacing 20
             xfill True
             text "Вика в большом университете" size 60 color "#ffffff" xalign 0.5 text_align 0.5 outlines [(3, "#000000aa", 0, 0)]
-            text "Демоверсия [config.version] · до призыва" size 30 color "#93c5fd" xalign 0.5
+            text "Версия [config.version] · Шестая война за Святой тубус" size 28 color "#93c5fd" xalign 0.5
             add Solid("#60a5fa44") xsize 620 ysize 2 xalign 0.5
             null height 8
             textbutton "Начать" action Start() xalign 0.5 xsize 460 background "#1e40af" hover_background "#2563eb" padding (28, 16) text_size 32 text_xalign 0.5 text_color "#ffffff"

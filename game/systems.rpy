@@ -50,55 +50,62 @@ init python:
             persistent.unlocked_endings.add(ending_id)
             renpy.save_persistent()
 
-    # Каталог CG-сцен (все 6 иллюстраций готовы 1920x1080)
+    # Каталог CG-сцен (7 иллюстраций 1920x1080)
     GALLERY_CGS = [
         {
             "id": "cg_old_wing_clock",
             "title": "Старое крыло · Сбой времени",
             "desc": "Вечерний коридор старого крыла, где часы показывают неверную дату.",
             "image": "images/cg/cg_old_wing_clock.png",
-            "hint": "Дойдите до сцены в Старом крыле.",
+            "hint": "Акт I · сцена в Старом крыле.",
         },
         {
             "id": "cg_summon_saber",
-            "title": "Призыв Сейбера (Анимечник)",
-            "desc": "Первое появление обладателя меча Ладожской улицы в старой аудитории.",
+            "title": "Призыв Сейбера",
+            "desc": "Первое появление Анимечника с мечом Ладожской улицы в старой аудитории.",
             "image": "images/cg/cg_summon_saber.png",
-            "hint": "Откроется в следующей главе (сцена призыва).",
+            "hint": "Акт II · сцена призыва.",
         },
         {
             "id": "cg_stadium_kalina",
             "title": "Матч против Берсерка",
-            "desc": "Столкновение на университетском стадионе с легендарным футболистом.",
+            "desc": "Ночное столкновение на университетском стадионе с легендарным футболистом Калиной.",
             "image": "images/cg/cg_stadium_kalina.png",
-            "hint": "Откроется в общей ветке войны за Святой тубус.",
+            "hint": "Акт II · бой на стадионе.",
         },
         {
             "id": "cg_route_animechnik",
             "title": "Рут Анимечника",
             "desc": "Вечерняя прогулка на закате по осенней Ладожской улице.",
             "image": "images/cg/cg_route_animechnik.png",
-            "hint": "Откроется на романтической ветке Анимечника.",
+            "hint": "Акт IV · ветка Анимечника.",
         },
         {
             "id": "cg_route_yuji",
             "title": "Рут Юдзи Балабанова",
             "desc": "Тихий вечер в аудитории и одни наушники на двоих.",
             "image": "images/cg/cg_route_yuji.png",
-            "hint": "Откроется на романтической ветке Юдзи.",
+            "hint": "Акт IV · ветка Юдзи.",
         },
         {
             "id": "cg_route_friend",
             "title": "Рут Друга детства",
             "desc": "Осенний двор университета под падающими золотыми листьями.",
             "image": "images/cg/cg_route_friend.png",
-            "hint": "Откроется на романтической ветке Друга детства.",
+            "hint": "Акт IV · ветка Друга детства.",
+        },
+        {
+            "id": "cg_true_ending",
+            "title": "Конец цикла 2013–2033",
+            "desc": "Снятие печатей Святого тубуса и прощание со Слугами в зале под старым крылом.",
+            "image": "images/cg/cg_true_ending.png",
+            "hint": "Акт IV · Истинный мистический финал.",
         },
     ]
 
-    # Каталог финалов по ТЗ (минимум 3 романтических, 2 нейтральных, 1 мистический/истинный + пролог)
+    # Каталог финалов по ТЗ (3 романтических, 2 нейтральных, 1 мистический/истинный + пролог)
     GALLERY_ENDINGS = [
-        ("end_prolog", "Пролог: Порог перед призывом", "Демоверсия", "Завершите первую учебную неделю до звука за дверью аудитории."),
+        ("end_prolog", "Пролог: Порог перед призывом", "Акт I · Пролог", "Завершите первую учебную неделю до звука за дверью аудитории."),
         ("end_rom_animechnik", "Меч Ладожской улицы", "Романтический финал 1", "Пройдите ветку Анимечника с высокой симпатией."),
         ("end_rom_yuji", "Тишина вдвоём", "Романтический финал 2", "Пройдите ветку Юдзи с высокой симпатией."),
         ("end_rom_friend", "Взрослый выбор", "Романтический финал 3", "Пройдите ветку Друга детства и остановите Лансер."),
@@ -272,32 +279,37 @@ screen gallery():
             $ cg_total = len(GALLERY_CGS)
             text "Открыто CG-сцен: [cg_count] из [cg_total]" size 24 color "#cbd5e1"
 
-            grid 3 2:
-                spacing 20
-                for cg in GALLERY_CGS:
-                    $ is_open = cg["id"] in unlocked_cgs
-                    button:
-                        xsize 435 ysize 275
-                        background ("#1b2a40" if is_open else "#131c29")
-                        hover_background ("#294163" if is_open else "#131c29")
-                        padding (14, 14)
-                        action (Show("cg_viewer", cg_info=cg) if is_open else NullAction())
-                        vbox:
-                            spacing 10
-                            xfill True
-                            if is_open:
-                                add cg["image"] xysize (405, 195) fit "cover" xalign 0.5
-                                text cg["title"] size 21 color "#ffffff" xalign 0.5 xmaximum 400
-                            else:
-                                frame:
-                                    xsize 405 ysize 195
-                                    background "#0d141f"
-                                    xalign 0.5
-                                    vbox:
-                                        xalign 0.5 yalign 0.5 spacing 8
-                                        text "Закрыто" size 28 color "#64748b" xalign 0.5
-                                        text cg["hint"] size 19 color "#475569" xalign 0.5 text_align 0.5 xmaximum 360
-                                text cg["title"] size 21 color "#64748b" xalign 0.5 xmaximum 400
+            vbox:
+                spacing 18
+                xfill True
+                for cg_row in [GALLERY_CGS[:4], GALLERY_CGS[4:]]:
+                    hbox:
+                        spacing 16
+                        xalign 0.5
+                        for cg in cg_row:
+                            $ is_open = cg["id"] in unlocked_cgs
+                            button:
+                                xsize 324 ysize 255
+                                background ("#1b2a40" if is_open else "#131c29")
+                                hover_background ("#294163" if is_open else "#131c29")
+                                padding (12, 12)
+                                action (Show("cg_viewer", cg_info=cg) if is_open else NullAction())
+                                vbox:
+                                    spacing 8
+                                    xfill True
+                                    if is_open:
+                                        add cg["image"] xysize (300, 168) fit "cover" xalign 0.5
+                                        text cg["title"] size 20 color "#ffffff" xalign 0.5 text_align 0.5 xmaximum 300
+                                    else:
+                                        frame:
+                                            xsize 300 ysize 168
+                                            background "#0d141f"
+                                            xalign 0.5
+                                            vbox:
+                                                xalign 0.5 yalign 0.5 spacing 6
+                                                text "Закрыто" size 25 color "#64748b" xalign 0.5
+                                                text cg["hint"] size 17 color "#475569" xalign 0.5 text_align 0.5 xmaximum 276
+                                        text cg["title"] size 20 color "#64748b" xalign 0.5 text_align 0.5 xmaximum 300
         else:
             $ unlocked_ends = persistent.unlocked_endings or set()
             $ end_count = len(unlocked_ends)

@@ -15,3 +15,7 @@ test-output.txt
 Thumbs.db
 desktop.ini
 *.tmp
+
+# Built distributions
+*-dists/
+builds/
