@@ -232,17 +232,21 @@ label friend_scene:
             show friend smile at pos_mid_right
             "Мы прошлись по двору и поговорили об учёбе. Было приятно увидеть знакомого человека среди стольких новых лиц."
             show friend smile at pos_mid_right, anim_nod
-            f "Давай не теряться. Мы же теперь рядом."
-            show vika smile at pos_mid_left, anim_nod
-            v "Давай."
+            f "Давай не теряться. Кстати, до пары пять минут — успеем ворваться в буфет за кофе до очереди?!"
+            show vika smile at pos_mid_left, anim_hop
+            v "Вызов принят, побежали!"
+            call minigame_coffee_rush
+            play music bgm_romance fadeout 0.6 fadein 0.6
         "Присоединиться к одногруппникам":
             show vika neutral at pos_mid_left
-            v "Я обещала встретиться с ребятами из группы. Увидимся ещё?"
+            v "Я обещала встретиться с ребятами из группы в буфете. Увидимся ещё?"
             show friend smile at pos_mid_right, anim_nod
-            f "Конечно. Удачи!"
+            f "Конечно. Удачи прорваться через очередь!"
             hide friend at exit_right
             pause 0.35
-            "Он дружелюбно помахал мне, а я поспешила к одногруппникам."
+            "Он дружелюбно помахал мне, а я рванула в столовую, где до звонка оставались считанные секунды."
+            call minigame_coffee_rush
+            play music bgm_campus_morning fadeout 0.6 fadein 0.6
     jump campus_week
 
 # =============================================================================

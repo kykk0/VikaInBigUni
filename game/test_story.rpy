@@ -20,6 +20,13 @@ testsuite story_paths:
         run SetVariable("minigame_debate_won", False)
         run SetVariable("minigame_matrix_won", False)
         run SetVariable("minigame_cipher_won", False)
+        run SetVariable("minigame_coffee_won", False)
+        run SetVariable("minigame_summon_won", False)
+        run SetVariable("minigame_assassin_won", False)
+        run SetVariable("minigame_granit_won", False)
+        run SetVariable("minigame_archer_won", False)
+        run SetVariable("minigame_hack_won", False)
+        run SetVariable("minigame_rhythm_won", False)
         run SetVariable("affinity_animechnik", 0)
         run SetVariable("affinity_yuji", 0)
         run SetVariable("affinity_friend", 0)
@@ -56,9 +63,11 @@ testsuite story_paths:
         click "Принять вызов"
         advance until screen "minigame_memory_screen"
         click "Пропустить"
-        # Сцена 4
+        # Сцена 4 + Кофе-раш
         advance until screen "choice"
         click "Провести свободный час с другом"
+        advance until screen "minigame_coffee_screen"
+        click "Пропустить"
         # Сцена 5 + 2-й гардероб + Читальный зал
         advance until screen "wardrobe_choice_screen"
         click "Прогулочный"
@@ -75,7 +84,10 @@ testsuite story_paths:
         click "Осмотреть стену возле часов"
         advance until screen "minigame_clock_screen"
         click "Пропустить"
-        # АКТ II: Призыв + Калина (Огненный пенальти) + Юдзи/Ассассин
+        # АКТ II: Призыв (+ Мега-кликер) + Калина (Огненный пенальти) + Юдзи/Ассассин (+ Не моргай)
+        advance until screen "minigame_summon_screen"
+        click "⚡ СТАБИЛИЗИРОВАТЬ! ⚡"
+        click "Пропустить"
         advance until screen "choice"
         click "Спросить прямо, во что она влипла"
         advance until screen "choice"
@@ -84,9 +96,13 @@ testsuite story_paths:
         click "Пропустить"
         advance until screen "choice"
         click "Запомнить историю Калины — возможно, с ним можно договориться"
+        advance until screen "minigame_assassin_screen"
+        click "Пропустить"
         advance until screen "choice"
         click "Принять перемирие и упрекнуть Юдзи за скрытность"
-        # АКТ III: Дарья/Райдер + Лансер (Пролом устава) + Пре-рейд + Штурм Unknown (Матрица)
+        # АКТ III: Дарья/Райдер (+ Турбо-Гранит) + Лансер (Пролом устава) + Арчер (+ Снайпер) + Пре-рейд + Штурм Unknown (Матрица)
+        advance until screen "minigame_granit_screen"
+        click "Пропустить"
         advance until screen "choice"
         click "Предложить Дарье и Райдеру временный союз против утечек времени"
         advance until screen "minigame_debate_screen"
@@ -95,6 +111,8 @@ testsuite story_paths:
         click "Улика Б: Приказ Копья против Мастера"
         click "ВОЗРАЗИТЬ!"
         click "Продолжить"
+        advance until screen "minigame_archer_screen"
+        click "Пропустить"
         advance until screen "wardrobe_choice_screen"
         click "Праздничный"
         click "Подтвердить наряд"
@@ -133,19 +151,24 @@ testsuite story_paths:
         assert eval (spared_kalina == True)
         assert eval ("end_rom_animechnik" in persistent.unlocked_endings)
 
-    # 3. Рут Б — Романтический финал Юдзи
+    # 3. Рут Б — Романтический финал Юдзи (+ Хакер-спидран)
     testcase route_b_yuji_good:
         run SetVariable("yuji_trust", True)
         run SetVariable("affinity_yuji", 4)
         run Jump("route_yuji")
+        advance until screen "minigame_hack_screen"
+        click "Пропустить"
         advance until "Романтический финал 2: Тишина вдвоём"
         assert eval ("end_rom_yuji" in persistent.unlocked_endings)
 
-    # 4. Рут В — Романтический финал Друга детства
+    # 4. Рут В — Романтический финал Друга детства (+ Ритм-прорыв)
     testcase route_c_friend_good:
         run SetVariable("childhood_bond", True)
         run SetVariable("affinity_friend", 4)
         run Jump("route_friend")
+        advance until screen "minigame_rhythm_screen"
+        click "УДАР (D)"
+        click "Пропустить"
         advance until "Романтический финал 3: Взрослый выбор"
         assert eval ("end_rom_friend" in persistent.unlocked_endings)
 

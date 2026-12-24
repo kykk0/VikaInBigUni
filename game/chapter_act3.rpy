@@ -32,7 +32,20 @@ label act3_darya_rider:
     show rider strict at pos_mid_right
     rider "Позвольте уточнить: в случае угрозы моему Мастеру я готов применить силу. Однако при прочих равных я предпочёл бы культурный диалог. В прошлые годы у меня, к сожалению, так и не появилось друзей среди одногруппников."
     show darya neutral at pos_far_right
-    "Дарья смущённо отвела взгляд — впервые за всё время нашего знакомства она не играла на публику."
+    "Дарья смущённо отвела взгляд — и в ту же секунду каменный зверь Райдера фыркнул и рванул вперёд прямо через учебный двор!"
+    show darya shocked at pos_far_right, anim_shake
+    d "Райдер, тормози!! Вика, хватайся за упряжь — помоги его вырулить между лавочками, иначе нам обоим выговор!"
+    call minigame_granit_runner
+    play music bgm_daily_life fadeout 0.5 fadein 0.6
+    scene bg university_exterior with dissolve_fast
+    show vika smile at pos_far_left
+    show animechnik smile at pos_mid_left
+    show rider proud at pos_mid_right
+    show darya neutral at pos_far_right
+    if minigame_granit_won:
+        d "Фух... Ладно, признаю — вырулила ты как профи! Даже ни одной урны не задели!"
+    else:
+        rider "Экстренное торможение выполнено успешно. Прошу прощения за повышенную турбулентность."
 
     menu:
         "Предложить Дарье и Райдеру временный союз против утечек времени":
@@ -128,6 +141,12 @@ label act3_archer_teacher:
     v "Эй! Убери это немедленно и отойди от них!"
     show archer mocking at pos_center
     archer "Опа, свежая кровь! И метка на руке светится. Вот это подарок — давай проверим, насколько быстро ты бегаешь, Мастер?"
+    "Красные лазерные точки вспыхнули по стенам коридора прямо между перепуганными первокурсниками — я метнулась сбивать его прицел сумкой и учебниками!"
+    call minigame_archer_dodge
+    play music bgm_battle fadeout 0.4 fadein 0.5
+    scene bg university_corridor with dissolve_fast
+    show vika determined at pos_left
+    show archer mocking at pos_center
     show teacher_f angry at enter_right(0.74)
     teacher_f "Арчер! Не смей трогать студентов! Я приказываю тебе остановиться!"
     "Ребята из массовки, воспользовавшись паузой, мгновенно юркнули за угол. Я замерла: молодая доброжелательная преподавательница с соседней кафедры стояла прямо перед хулиганом, а её пальцы мелко дрожали."

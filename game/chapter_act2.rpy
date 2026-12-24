@@ -13,6 +13,8 @@ label act2_summon:
     show vika surprised at enter_center
     v "Стоп... я просто пришла за конспектом! У меня завтра рубежный контроль!"
     "Тетрадь на дальней парте действительно лежала там, где я её забыла. Но между мной и ней воздух треснул, как стекло в старом окне."
+    "Круг под ногами пошёл в разнос! Я инстинктивно вскинула ладони, пытаясь удержать рвущуюся вверх волну света!"
+    call minigame_summon_mash
     play sound sfx_anomaly
     play music bgm_battle fadeout 0.4 fadein 0.6
     $ unlock_cg("cg_summon_saber")
@@ -257,6 +259,10 @@ label act2_yuji_assassin:
     show animechnik neutral at enter_left(0.14)
     show vika neutral at pos_mid_left
     animechnik "Воу, полегче, мрачный. На моего Мастера голос повышать не надо. А вот барышню-изобретательницу я бы послушал — особенно про то, какого чёрта эта война крутится каждые четыре года."
+    show assassin playful at pos_center, anim_hop
+    assassin "А давай сначала проверим, не моргнёт ли новенькая! Не боись, без царапин — просто тест на рефлексы!"
+    call minigame_assassin_reflex
+    play music bgm_daily_life fadeout 0.5 fadein 0.6
 
     $ location_name = "Пустая аудитория · совет"
     scene bg classroom with fade_scene

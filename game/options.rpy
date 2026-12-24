@@ -5,7 +5,7 @@ define config.has_sound = True
 define config.has_music = True
 define config.has_voice = False
 define config.save_directory = "vika-university-demo"
-define config.window_title = "Вика в большом университете — 1.0"
+define config.window_title = "Вика в большом университете"
 define config.window_icon = "images/ui/window_icon.png"
 
 define config.default_music_volume = 0.72
